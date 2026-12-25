@@ -13,36 +13,30 @@
     />
   </head>
   <body>
-    <div class="ambient">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="grid"></div>
-    </div>
-
-    <header class="hero">
-      <div class="hero-content">
-        <span class="badge"><span class="emoji">🎨</span> Modern Prompt Builder</span>
-        <h1>Infographic & Comic Prompt Builder</h1>
-        <p>
-          Vytvoř si prompt pro infografiky (Nano Banana Pro) i nové komiksy
-          (Nano Banana 3) v Gemini Notebook přesně podle zadání.
-        </p>
-        <div class="hero-actions">
-          <button class="btn primary" id="scroll-to-builder">
-            Začít tvořit
-          </button>
-          <button class="btn ghost" id="reset-top">Reset</button>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🎨</div>
+          <div class="brand-text">
+            <h1>Infographic & Comic Prompt Builder</h1>
+            <p>
+              Moderní generátor promptů pro Gemini Notebook (Nano Banana Pro &amp; 3)
+            </p>
+          </div>
         </div>
-      </div>
-      <div class="hero-card">
-        <div class="hero-card-header">Živý náhled promptu</div>
-        <pre id="hero-preview" aria-live="polite">
-Zadej témata a klikni na „Generovat prompt“.
-        </pre>
-        <div class="hero-card-footer">
-          <span class="pill">Infografika & Komiks</span>
-          <span class="pill">Gemini Notebook & Studio</span>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn ghost icon-btn"
+            id="theme-toggle"
+            title="Přepnout světlý / tmavý režim"
+            aria-label="Přepnout světlý / tmavý režim"
+          >
+            ☀️
+          </button>
+          <button type="button" class="btn ghost" id="reset-top">
+            Reset
+          </button>
         </div>
       </div>
     </header>
@@ -498,7 +492,7 @@ Zadej témata a klikni na „Generovat prompt“.
                 <button type="button" class="btn ghost revise-add-btn" id="add-revise-item">
                   ➕ Přidat úpravu do seznamu (a pokračovat na další stránku)
                 </button>
-                <button type="button" class="mini-btn hidden" id="clear-revise-items">
+                <button type="button" class="mini-btn danger hidden" id="clear-revise-items">
                   Vymazat seznam
                 </button>
               </div>
@@ -622,33 +616,37 @@ Zadej témata a klikni na „Generovat prompt“.
       </div>
 
       <section class="card output">
-        <div class="card-header">
-          <h2><span class="emoji">✨</span> Vygenerovaný prompt</h2>
-          <p id="output-subtitle">Prompt je připravený ke zkopírování.</p>
-        </div>
-        <div class="target-row" role="group" aria-label="Kam prompt vložit">
-          <span class="target-label">Kam prompt vložíš?</span>
-          <div class="segmented target-segmented">
-            <button type="button" data-target="studio" class="active">
-              🎛️ Studio (tužka)
-            </button>
-            <button type="button" data-target="chat">
-              💬 Přímo do chatu
-            </button>
+        <div class="card-header output-header">
+          <div>
+            <h2><span class="emoji">✨</span> Vygenerovaný prompt</h2>
+            <p id="output-subtitle">Zvol režim vložení, vygeneruj prompt a jedním kliknutím ho zkopíruj.</p>
+          </div>
+          <div class="target-row" role="group" aria-label="Kam prompt vložit">
+            <span class="target-label">Kam vložit?</span>
+            <div class="segmented target-segmented">
+              <button type="button" data-target="studio" class="active">
+                🎛️ Studio (tužka)
+              </button>
+              <button type="button" data-target="chat">
+                💬 Přímo do chatu
+              </button>
+            </div>
           </div>
         </div>
+
+        <div class="output-actions top-actions">
+          <button class="btn primary" id="generate">
+            🚀 Generovat prompt
+          </button>
+          <button class="btn ghost" id="copy">📋 Kopírovat</button>
+          <button class="btn ghost" id="reset">🔄 Reset</button>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+
         <div class="output-box">
           <pre id="prompt-output" aria-live="polite"></pre>
-          <div class="output-actions">
-            <button class="btn primary" id="generate">
-              🚀 Generovat prompt
-            </button>
-            <button class="btn ghost" id="reset">🔄 Reset</button>
-            <button class="btn ghost" id="copy">📋 Kopírovat</button>
-          </div>
-          <div class="copy-hint" id="copy-hint"></div>
-          <div class="copy-status" id="copy-status" aria-live="polite"></div>
         </div>
+        <div class="copy-hint" id="copy-hint"></div>
       </section>
     </main>
 

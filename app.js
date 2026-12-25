@@ -75,8 +75,33 @@ const elements = {
   generate: document.getElementById("generate"),
   reset: document.getElementById("reset"),
   resetTop: document.getElementById("reset-top"),
+  themeToggle: document.getElementById("theme-toggle"),
   copy: document.getElementById("copy"),
   scrollToBuilder: document.getElementById("scroll-to-builder"),
+};
+
+const THEME_STORAGE_KEY = "promptBuilderTheme";
+
+const applyTheme = (theme) => {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  if (elements.themeToggle) {
+    elements.themeToggle.textContent = next === "light" ? "🌙" : "☀️";
+    elements.themeToggle.title =
+      next === "light" ? "Přepnout na tmavý režim" : "Přepnout na světlý režim";
+  }
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch (_) {}
+};
+
+const restoreTheme = () => {
+  let theme = "dark";
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (_) {}
+  applyTheme(theme);
 };
 
 // ── Naplnění dropdown "Styl vizuálu" z STYLE_PRESETS ──
@@ -277,9 +302,6 @@ const buildPrompt = (data) => {
   ];
 
   // ── UI extras (checkboxy z formuláře) ──
-  if (data.printFriendly) {
-    lines.push("– Režim pro tisk / kopírku: použij světlé/bílé pozadí (úspora toneru), vysoký kontrast vhodný pro černobílý tisk a dostatečně velké písmo čitelné i po zmenšení na A5.");
-  }
   if (data.fixTypography) {
     lines.push("– Oprav typografii nadpisů podle pravidel.");
   }
@@ -410,7 +432,7 @@ const switchMode = (mode) => {
     ? "Zadej téma komiksu (nebo požadovanou úpravu v režimu Revise) a klikni na \"Generovat prompt\"."
     : "Zadej témata a klikni na \"Generovat prompt\".";
   elements.output.textContent = placeholder;
-  elements.preview.textContent = placeholder;
+  if (elements.preview) elements.preview.textContent = placeholder;
 };
 
 const STORAGE_KEY = "promptBuilderState_v2";
@@ -764,7 +786,7 @@ const updateOutput = () => {
     if (missing.length) {
       const msg = `Doplň povinná pole: ${missing.join(", ")}.`;
       elements.output.textContent = msg;
-      elements.preview.textContent = msg;
+      if (elements.preview) elements.preview.textContent = msg;
       return;
     }
     const prompt = wrapForChat(
@@ -773,7 +795,7 @@ const updateOutput = () => {
       comicData.comicReviseMode
     );
     elements.output.textContent = prompt;
-    elements.preview.textContent = prompt;
+    if (elements.preview) elements.preview.textContent = prompt;
     return;
   }
 
@@ -788,12 +810,12 @@ const updateOutput = () => {
   if (missing.length) {
     const msg = `Doplň povinná pole: ${missing.join(", ")}.`;
     elements.output.textContent = msg;
-    elements.preview.textContent = msg;
+    if (elements.preview) elements.preview.textContent = msg;
     return;
   }
   const prompt = wrapForChat(buildPrompt(data), false, false);
   elements.output.textContent = prompt;
-  elements.preview.textContent = prompt;
+  if (elements.preview) elements.preview.textContent = prompt;
 };
 
 // ── Reset ──
@@ -852,7 +874,7 @@ const resetAll = (clearStorage = true) => {
   }
 
   elements.output.textContent = "Prompt bude zobrazen zde.";
-  elements.preview.textContent = "Zadej témata a klikni na \"Generovat prompt\".";
+  if (elements.preview) elements.preview.textContent = "Zadej témata a klikni na \"Generovat prompt\".";
   elements.copyStatus.textContent = "";
   updateStyleRequired();
 };
@@ -909,12 +931,18 @@ const copyPrompt = async () => {
 // ── Init ──
 
 const init = () => {
+  restoreTheme();
   buildStyleOptions();
   buildComicOptions();
   resetAll(false);
   restoreStateFromStorage();
   updateStyleRequired();
   updateCopyHint();
+
+  elements.themeToggle?.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(current === "light" ? "dark" : "light");
+  });
 
   elements.tabInfographic?.addEventListener("click", () => {
     switchMode("infographic");
@@ -976,7 +1004,7 @@ const init = () => {
   elements.resetTop.addEventListener("click", () => resetAll(true));
   elements.copy.addEventListener("click", copyPrompt);
 
-  elements.scrollToBuilder.addEventListener("click", () => {
+  elements.scrollToBuilder?.addEventListener("click", () => {
     document.getElementById("builder").scrollIntoView({ behavior: "smooth" });
   });
 

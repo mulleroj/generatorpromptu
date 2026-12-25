@@ -198,10 +198,12 @@ function applyColorModeToPromptParts(args) {
     ? args.baseComposition
     : `${args.baseComposition} ${byDetail(mode.compositionAddon, level)}`.trim();
 
-  // Typografie: přidej addon pokud není auto a existuje
-  const typography = mode.key === "auto"
-    ? (args.baseTypography ?? "")
-    : `${(args.baseTypography ?? "").trim()} ${byDetail(mode.typographyAddon ?? "", level)}`.trim();
+  // Typografie: vrátíme pouze doplněk režimu, aby se baseTypography v promptu neduplikovala
+  const typographyAddon = mode.key === "auto"
+    ? ""
+    : byDetail(mode.typographyAddon ?? "", level).trim();
+
+  const typography = typographyAddon;
 
   // Barvy: použij mode barvy pokud existují, jinak base
   const background = mode.key === "auto" 

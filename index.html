@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Infographic Prompt Builder • Modern</title>
+    <title>Infographic & Comic Prompt Builder • Modern</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,10 +23,10 @@
     <header class="hero">
       <div class="hero-content">
         <span class="badge"><span class="emoji">🎨</span> Modern Prompt Builder</span>
-        <h1>Infographic Prompt Builder</h1>
+        <h1>Infographic & Comic Prompt Builder</h1>
         <p>
-          Vytvoř si prompt pro NotebookLM nebo Nano Banana Pro přesně podle
-          zadání. Stejné funkce, nový moderní animovaný vzhled.
+          Vytvoř si prompt pro infografiky (Nano Banana Pro) i nové komiksy
+          (Nano Banana 3) v Gemini Notebook přesně podle zadání.
         </p>
         <div class="hero-actions">
           <button class="btn primary" id="scroll-to-builder">
@@ -41,13 +41,106 @@
 Zadej témata a klikni na „Generovat prompt“.
         </pre>
         <div class="hero-card-footer">
-          <span class="pill">42 000+ kombinací</span>
-          <span class="pill">NotebookLM & Gemini</span>
+          <span class="pill">Infografika & Komiks</span>
+          <span class="pill">Gemini Notebook & Studio</span>
         </div>
       </div>
     </header>
 
     <main class="builder" id="builder">
+      <details class="card guide-card" open>
+        <summary class="guide-summary">
+          <span><span class="emoji">🧭</span> Jak generátor použít? (rychlý návod pro učitele)</span>
+          <span class="guide-toggle-hint">Skrýt / zobrazit</span>
+        </summary>
+        <div class="guide-body">
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div class="guide-step-num">1</div>
+              <div>
+                <strong>Vyber formát</strong>
+                <p>Zvol <em>📊 Infografiku</em> (přehled na 1 stránku) nebo <em>💬 Komiks</em> (příběh v panelech, i více stránek).</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">2</div>
+              <div>
+                <strong>Klikni na rychlou šablonu</strong>
+                <p>Šablona nahoře předvyplní věk žáků, rozvržení i styl. Pak stačí dopsat jen <em>téma hodiny</em>.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">3</div>
+              <div>
+                <strong>Zvol, kam prompt vložíš</strong>
+                <p><em>Studio (tužka)</em> pro panel Studio v Gemini Notebook, nebo <em>Přímo do chatu</em> pro rychlé odeslání do chatu.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">4</div>
+              <div>
+                <strong>Vygeneruj a zkopíruj</strong>
+                <p>Klikni na <em>Generovat prompt</em> → <em>Kopírovat</em> a vlož do Gemini Notebook ke svým zdrojům.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-tips">
+            <div class="guide-tip">
+              <strong>✏️ Úprava hotového komiksu (Revise):</strong>
+              Zapni přepínač <em>Revise</em>, přidej postupně úpravy pro jednotlivé stránky tlačítkem <em>Přidat úpravu do seznamu</em> a zkopíruj jeden ucelený prompt.
+            </div>
+            <div class="guide-tip">
+              <strong>🖨️ Tisk & kopírka:</strong>
+              Zaškrtni <em>Režim pro tisk / kopírku</em> – prompt si vyžádá světlé pozadí, úsporu toneru a vysoký kontrast.
+            </div>
+            <div class="guide-tip">
+              <strong>💾 Paměť & soukromí:</strong>
+              Poslední nastavení (postavy, styl, jazyk) se ukládá v prohlížeči, takže pro sérii hodin nemusíš vše vyplňovat znovu.
+            </div>
+            <div class="guide-tip">
+              <strong>⚠️ Praktický tip:</strong>
+              Generování obrázků ve Studiu vyžaduje účet <strong>18+</strong> (generuje učitel). Výstupem je statický obrázek (<strong>PNG</strong>) — u infografik v režimu <em>Studio</em> pro A4 zvol orientaci <em>Portrait</em>.
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mode-switcher" role="tablist" aria-label="Typ výstupu">
+        <button
+          type="button"
+          class="mode-tab active"
+          role="tab"
+          aria-selected="true"
+          data-mode="infographic"
+          id="tab-infographic"
+        >
+          <span>📊</span> Infografika
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          data-mode="comic"
+          id="tab-comic"
+        >
+          <span>💬</span> Komiks <span class="mode-new">NOVÉ</span>
+        </button>
+      </div>
+
+      <div class="mode-panel" id="infographic-panel">
+      <div class="quick-bar" aria-label="Rychlé šablony pro učitele">
+        <span class="quick-label">⚡ Rychlá šablona:</span>
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" data-info-preset="cheat_sheet">Tahák před testem</button>
+          <button type="button" class="chip-btn" data-info-preset="timeline">Dějepisná časová osa</button>
+          <button type="button" class="chip-btn" data-info-preset="comparison">Porovnání dvou pojmů</button>
+          <button type="button" class="chip-btn" data-info-preset="procedure">Postup / pokus</button>
+          <button type="button" class="chip-btn" data-info-preset="poster_a4">Na nástěnku (A4)</button>
+        </div>
+      </div>
+
       <section class="card">
         <div class="card-header">
           <h2><span class="emoji">📝</span> Obsah & struktura</h2>
@@ -69,11 +162,12 @@ Zadej témata a klikni na „Generovat prompt“.
             <span>Cílové publikum *</span>
             <select id="audience" required>
               <option value="">-- Vyber --</option>
-              <option value="Začátečníci / Škola">Začátečníci / Škola</option>
+              <option value="1. stupeň ZŠ (jednoduchá slova, krátké věty, více obrázků)">1. stupeň ZŠ (jednoduchá slova)</option>
+              <option value="2. stupeň ZŠ (jasná struktura, základní odborné pojmy)">2. stupeň ZŠ (jasná struktura)</option>
+              <option value="SŠ / maturita (přesné definice, souvislosti, příklady)">SŠ / maturita (souvislosti)</option>
+              <option value="VŠ / Experti (technické a odborné)">VŠ / Experti</option>
               <option value="Profesionálové / B2B">Profesionálové / B2B</option>
               <option value="Obecné publikum">Obecné publikum</option>
-              <option value="Děti">Děti</option>
-              <option value="Experti / Technické">Experti / Technické</option>
             </select>
           </label>
 
@@ -127,6 +221,14 @@ Zadej témata a klikni na „Generovat prompt“.
             <span>Pokročilé volby</span>
             <div class="toggle-row">
               <label class="toggle">
+                <input id="include-flag-photo" type="checkbox" />
+                <span>Zahrnout motiv vlajky (10 %) a reálnou fotografii (5 %)</span>
+              </label>
+              <label class="toggle">
+                <input id="print-friendly" type="checkbox" />
+                <span>🖨️ Režim pro tisk / kopírku (světlé pozadí, vysoký kontrast)</span>
+              </label>
+              <label class="toggle">
                 <input id="fix-typography" type="checkbox" />
                 <span>Explicitně opravit typografii nadpisů</span>
               </label>
@@ -159,7 +261,17 @@ Zadej témata a klikni na „Generovat prompt“.
               <option value="9:16 (Portrét / Mobile)">
                 9:16 (Portrét / Mobile)
               </option>
-              <option value="A4 (Tisk)">A4 (Tisk)</option>
+              <option value="A4 (Tisk – ve Studiu zvol Portrait)">A4 (Tisk – ve Studiu zvol Portrait)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Jazyk infografiky</span>
+            <select id="info-language">
+              <option value="cs">Čeština</option>
+              <option value="sk">Slovenština</option>
+              <option value="en">Angličtina</option>
+              <option value="de">Němčina</option>
             </select>
           </label>
 
@@ -237,7 +349,7 @@ Zadej témata a klikni na „Generovat prompt“.
             </select>
           </label>
 
-          <label class="field">
+          <div class="field">
             <span>Úroveň detailu *</span>
             <div class="segmented" role="group" aria-label="Úroveň detailu">
               <button type="button" data-detail="Minimalistická">
@@ -248,14 +360,282 @@ Zadej témata a klikni na „Generovat prompt“.
               </button>
               <button type="button" data-detail="Detailní">Detailní</button>
             </div>
-          </label>
+          </div>
         </div>
       </section>
+      </div>
+
+      <div class="mode-panel hidden" id="comic-panel">
+        <div class="quick-bar" aria-label="Rychlé šablony komiksu pro učitele">
+          <span class="quick-label">⚡ Rychlá šablona:</span>
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" data-comic-preset="explain">Vysvětlení látky</button>
+            <button type="button" class="chip-btn" data-comic-preset="funny">Humorný tahák</button>
+            <button type="button" class="chip-btn" data-comic-preset="history">Historická scéna</button>
+            <button type="button" class="chip-btn" data-comic-preset="safety">Pravidla / bezpečnost</button>
+            <button type="button" class="chip-btn" data-comic-preset="revise">Úprava bubliny (Revise)</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <h2><span class="emoji">💬</span> Komiksový příběh & formát</h2>
+            <p>
+              Navrženo pro novou funkci <strong>Comic</strong> v Gemini Notebook
+              (Studio, Nano Banana 3).
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <div class="toggle-row">
+                <label class="toggle">
+                  <input id="comic-revise-mode" type="checkbox" />
+                  <span>Režim úpravy existující stránky / panelu (<strong>Revise</strong>)</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="field comic-create-only">
+              <span>Téma komiksu *</span>
+              <input
+                id="comic-topic"
+                type="text"
+                placeholder="Např. Jak funguje fotosyntéza"
+                required
+              />
+            </label>
+
+            <label class="field comic-create-only">
+              <span>Cílové publikum *</span>
+              <select id="comic-audience" required>
+                <option value="">-- Vyber --</option>
+                <option value="1. stupeň ZŠ (jednoduchá slova, krátké bubliny)">1. stupeň ZŠ (jednoduchá slova)</option>
+                <option value="2. stupeň ZŠ (jasná struktura, základní pojmy)">2. stupeň ZŠ (jasná struktura)</option>
+                <option value="SŠ / maturita (přesné definice a souvislosti)">SŠ / maturita (souvislosti)</option>
+                <option value="VŠ / Experti (technické a odborné)">VŠ / Experti</option>
+                <option value="Profesionálové / B2B">Profesionálové / B2B</option>
+                <option value="Obecné publikum">Obecné publikum</option>
+              </select>
+            </label>
+
+            <label class="field comic-revise-only hidden">
+              <span>Co chceš upravit (typ úpravy)</span>
+              <select id="comic-revise-scope">
+                <option value="Konkrétní stránka a panel">Konkrétní stránka a panel</option>
+                <option value="Celá stránka (texty i vizuál)">Celá stránka (texty i vizuál)</option>
+                <option value="Všechny dialogy / tón na stránce">Všechny dialogy / tón na stránce</option>
+                <option value="Text v dialogové bublině (speech bubble)">Text v dialogové bublině (speech bubble)</option>
+                <option value="Vypravěčský box (caption box)">Vypravěčský box (caption box)</option>
+                <option value="Rozvržení / rozdělení panelů (pacing a layout)">Rozvržení / rozdělení panelů (pacing a layout)</option>
+                <option value="Výraz, póza nebo akce postavy">Výraz, póza nebo akce postavy</option>
+                <option value="Pozadí, prostředí nebo rekvizity scény">Pozadí, prostředí nebo rekvizity scény</option>
+                <option value="Barevnost, kontrast nebo čitelnost textu">Barevnost, kontrast nebo čitelnost textu</option>
+                <option value="Celý komiks (globální úprava tónu / stylu / jazyka)">Celý komiks (globální úprava tónu / stylu / jazyka)</option>
+                <option value="Vlastní cíl (upřesním níže)">Vlastní cíl (upřesním níže)</option>
+              </select>
+            </label>
+
+            <label class="field comic-revise-only hidden">
+              <span>Stránka</span>
+              <select id="comic-revise-page">
+                <option value="">Nespecifikováno / celý komiks</option>
+                <option value="Stránka 1">Stránka 1</option>
+                <option value="Stránka 2">Stránka 2</option>
+                <option value="Stránka 3">Stránka 3</option>
+                <option value="Stránka 4">Stránka 4</option>
+                <option value="Stránka 5">Stránka 5</option>
+                <option value="Stránka 6">Stránka 6</option>
+                <option value="Stránka 7">Stránka 7</option>
+                <option value="Stránka 8">Stránka 8</option>
+                <option value="Stránka 9">Stránka 9</option>
+                <option value="Stránka 10">Stránka 10</option>
+                <option value="První stránka">První stránka</option>
+                <option value="Poslední stránka">Poslední stránka</option>
+              </select>
+            </label>
+
+            <label class="field comic-revise-only hidden">
+              <span>Panel / pozice</span>
+              <select id="comic-revise-panel">
+                <option value="">Celá stránka / všechny panely</option>
+                <option value="Panel 1">Panel 1</option>
+                <option value="Panel 2">Panel 2</option>
+                <option value="Panel 3">Panel 3</option>
+                <option value="Panel 4">Panel 4</option>
+                <option value="Panel 5">Panel 5</option>
+                <option value="Panel 6">Panel 6</option>
+                <option value="Úvodní (horní) panel">Úvodní (horní) panel</option>
+                <option value="Prostřední panel">Prostřední panel</option>
+                <option value="Závěrečný (spodní) panel">Závěrečný (spodní) panel</option>
+                <option value="Levý horní panel">Levý horní panel</option>
+                <option value="Pravý horní panel">Pravý horní panel</option>
+                <option value="Levý dolní panel">Levý dolní panel</option>
+                <option value="Pravý dolní panel">Pravý dolní panel</option>
+              </select>
+            </label>
+
+            <label class="field comic-revise-only hidden">
+              <span>Upřesnění místa / prvku (vlastní doplnění)</span>
+              <input
+                id="comic-revise-target"
+                type="text"
+                placeholder="Např. bublina profesora vpravo, nadpis nahoře..."
+              />
+            </label>
+
+            <label class="field full comic-revise-only hidden">
+              <span>Požadovaná změna *</span>
+              <textarea
+                id="comic-revise-instructions"
+                rows="3"
+                placeholder="Např. Zkrať text v bublině, přidej vtipnější reakci profesora a zvýrazni pojem chlorofyl."
+              ></textarea>
+            </label>
+
+            <div class="field full comic-revise-only hidden">
+              <div class="revise-queue-actions">
+                <button type="button" class="btn ghost revise-add-btn" id="add-revise-item">
+                  ➕ Přidat úpravu do seznamu (a pokračovat na další stránku)
+                </button>
+                <button type="button" class="mini-btn hidden" id="clear-revise-items">
+                  Vymazat seznam
+                </button>
+              </div>
+              <div class="revise-list" id="revise-list"></div>
+            </div>
+
+            <label class="field comic-create-only">
+              <span>Délka komiksu</span>
+              <select id="comic-length"></select>
+            </label>
+
+            <label class="field comic-create-only">
+              <span>Orientace</span>
+              <select id="comic-orientation">
+                <option value="Na šířku (Landscape)">Na šířku (Landscape)</option>
+                <option value="Na výšku (Portrait)">Na výšku (Portrait)</option>
+              </select>
+            </label>
+
+            <label class="field comic-create-only">
+              <span>Rozvržení panelů</span>
+              <select id="comic-layout">
+                <option value="auto">Volné (dle AI a děje)</option>
+                <option value="grid_3x2">3×2 (6 panelů na stránku)</option>
+                <option value="grid_2x2">2×2 (4 větší panely na stránku)</option>
+                <option value="vertical_strip">Vertikální strip (mobil)</option>
+                <option value="dynamic_action">Dynamické akční panely</option>
+              </select>
+            </label>
+
+            <label class="field comic-create-only">
+              <span>Tón vyprávění</span>
+              <select id="comic-tone">
+                <option value="educational">Vzdělávací / Vysvětlující</option>
+                <option value="humorous">Humorný / Lehký</option>
+                <option value="dramatic">Dramatický / Napínavý</option>
+                <option value="motivational">Motivační</option>
+                <option value="narrative">Příběhový / Historický</option>
+                <option value="professional">Věcný / B2B</option>
+              </select>
+            </label>
+
+            <label class="field full">
+              <span>Hlavní postavy & popis (volitelné – pro konzistenci)</span>
+              <input
+                id="comic-characters"
+                type="text"
+                placeholder="Např. Klára (studentka v červené mikině s brýlemi) a prof. Novák (starší botanik s lupou)"
+              />
+            </label>
+
+            <div class="field full comic-create-only">
+              <div class="field-label-row">
+                <label for="comic-storyline">Děj / klíčové scény nebo fakta (volitelné)</label>
+                <button type="button" class="mini-btn" id="fill-comic-skeleton">
+                  ✨ Předvyplnit kostru děje
+                </button>
+              </div>
+              <textarea
+                id="comic-storyline"
+                rows="3"
+                placeholder="Např. 1. Klára se ptá, proč jsou listy zelené, 2. profesor ukáže chloroplast, 3. společně vysvětlí světlo + vodu + CO2..."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2><span class="emoji">🖌️</span> Vizuální styl komiksu & pravidla</h2>
+            <p>Vyber kresbu, jazyk a možnosti pro čitelnost bublin.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field comic-create-only">
+              <span>Styl kresby</span>
+              <select id="comic-style"></select>
+            </label>
+
+            <label class="field">
+              <span>Jazyk komiksu</span>
+              <select id="comic-language">
+                <option value="cs">Čeština</option>
+                <option value="sk">Slovenština</option>
+                <option value="en">Angličtina</option>
+                <option value="de">Němčina</option>
+              </select>
+            </label>
+
+            <div class="field full">
+              <span>Pokročilé volby</span>
+              <div class="toggle-row">
+                <label class="toggle">
+                  <input id="comic-short-bubbles" type="checkbox" checked />
+                  <span>Krátké a čitelné dialogy v bublinách (max. 1–2 věty)</span>
+                </label>
+                <label class="toggle comic-create-only">
+                  <input id="comic-consistent-characters" type="checkbox" checked />
+                  <span>Udržovat konzistentní vzhled postav napříč panely</span>
+                </label>
+                <label class="toggle comic-create-only">
+                  <input id="comic-include-captions" type="checkbox" checked />
+                  <span>Zahrnout krátké vypravěčské boxy (captions)</span>
+                </label>
+                <label class="toggle comic-create-only">
+                  <input id="comic-continuation" type="checkbox" />
+                  <span>Pokračování série (navázat na styl a postavy z předchozího dílu)</span>
+                </label>
+                <label class="toggle">
+                  <input id="comic-print-friendly" type="checkbox" />
+                  <span>🖨️ Režim pro tisk / kopírku (světlé pozadí, vysoký kontrast)</span>
+                </label>
+                <label class="toggle">
+                  <input id="comic-spellcheck" type="checkbox" />
+                  <span>Vynutit kontrolu pravopisu (beta)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="card output">
         <div class="card-header">
           <h2><span class="emoji">✨</span> Vygenerovaný prompt</h2>
-          <p>Prompt je připravený ke zkopírování.</p>
+          <p id="output-subtitle">Prompt je připravený ke zkopírování.</p>
+        </div>
+        <div class="target-row" role="group" aria-label="Kam prompt vložit">
+          <span class="target-label">Kam prompt vložíš?</span>
+          <div class="segmented target-segmented">
+            <button type="button" data-target="studio" class="active">
+              🎛️ Studio (tužka)
+            </button>
+            <button type="button" data-target="chat">
+              💬 Přímo do chatu
+            </button>
+          </div>
         </div>
         <div class="output-box">
           <pre id="prompt-output" aria-live="polite"></pre>
@@ -266,6 +646,7 @@ Zadej témata a klikni na „Generovat prompt“.
             <button class="btn ghost" id="reset">🔄 Reset</button>
             <button class="btn ghost" id="copy">📋 Kopírovat</button>
           </div>
+          <div class="copy-hint" id="copy-hint"></div>
           <div class="copy-status" id="copy-status" aria-live="polite"></div>
         </div>
       </section>
@@ -273,14 +654,17 @@ Zadej témata a klikni na „Generovat prompt“.
 
     <footer class="footer">
       <p>
-        Tip: Prompt vlož přímo do NotebookLM (Studio &gt; Infographic) nebo
-        Gemini s důvěryhodným zdrojem.
+        Tip: Prompt vlož do Gemini Notebook (Studio &gt; Infographic / Comic,
+        nebo přímo do chatu). Generování obrázků ve Studiu vyžaduje účet 18+ a
+        výstupem je statické PNG (u komiksu lze jednotlivé stránky upravit přes
+        <em>Revise</em>).
       </p>
     </footer>
 
     <script src="styles/presets.js"></script>
     <script src="styles/layoutPresets.js"></script>
     <script src="styles/colorModes.js"></script>
+    <script src="styles/comicPresets.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
